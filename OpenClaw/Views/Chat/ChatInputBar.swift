@@ -14,12 +14,22 @@ struct ChatInputBar: View {
             TextField("Message", text: $text, axis: .vertical)
                 .textFieldStyle(.plain)
                 .lineLimit(1...6)
+                .submitLabel(.send)
+                .onSubmit {
+                    // onSubmit fires on Return for single-line; for multiline
+                    // it's only fired on hardware keyboards — treat as send
+                    guard !isStreaming,
+                          !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+                    onSend()
+                }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
                 .background(Color.openClawSecondary)
                 .cornerRadius(20)
                 .focused($isFocused)
                 .disabled(isStreaming)
+                // ⌘↩ on hardware keyboard always sends
+                .keyboardShortcut(.return, modifiers: .command)
 
             // Send/Abort button
             Button {

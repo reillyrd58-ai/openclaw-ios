@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import Combine
 
 // MARK: - App State
 
@@ -40,7 +41,7 @@ final class AppViewModel {
     // MARK: - Private
 
     private let gateway = GatewayClient.shared
-    private var observationTask: Task<Void, Never>?
+    private var cancellables = Set<AnyCancellable>()
 
     // MARK: - Initialization
 
@@ -62,7 +63,15 @@ final class AppViewModel {
     }
 
     func onDisappear() {
-        observationTask?.cancel()
+        cancellables.removeAll()
+    }
+
+    /// Called when the app returns to the foreground (scene becomes active).
+    func onSceneActive() async {
+        guard GatewayAuth.shared.isConfigured else { return }
+        guard gateway.connectionState == .disconnected else { return }
+        appState = .connecting
+        await gateway.reconnect()
     }
 
     // MARK: - Connection
@@ -112,22 +121,14 @@ final class AppViewModel {
     }
 
     private func observeConnectionState() {
-        observationTask = Task { [weak self] in
-            guard let self = self else { return }
-
-            var lastState: ConnectionState?
-
-            while !Task.isCancelled {
-                let currentState = await self.gateway.connectionState
-
-                if currentState != lastState {
-                    lastState = currentState
-                    await self.handleConnectionStateChange(currentState)
+        gateway.$connectionState
+            .removeDuplicates()
+            .sink { [weak self] state in
+                Task { @MainActor [weak self] in
+                    await self?.handleConnectionStateChange(state)
                 }
-
-                try? await Task.sleep(nanoseconds: 100_000_000) // 100ms
             }
-        }
+            .store(in: &cancellables)
     }
 
     private func handleConnectionStateChange(_ state: ConnectionState) async {

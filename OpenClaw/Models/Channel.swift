@@ -18,6 +18,12 @@ struct Channel: Identifiable, Equatable {
         return type.displayName
     }
 
+    /// Whether this channel uses QR-code-based login (WhatsApp, Telegram)
+    var needsQRLogin: Bool {
+        (type == .whatsapp || type == .telegram) &&
+        (status == .disconnected || status == .error)
+    }
+
     static func == (lhs: Channel, rhs: Channel) -> Bool {
         lhs.id == rhs.id &&
         lhs.type == rhs.type &&

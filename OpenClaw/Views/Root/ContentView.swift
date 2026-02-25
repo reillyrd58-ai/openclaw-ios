@@ -126,6 +126,9 @@ struct MainTabView: View {
                 iPhoneTabView()
             }
         }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            ConnectionStatusBanner()
+        }
         .sheet(isPresented: $vm.showSettings) {
             NavigationStack {
                 SettingsView()
@@ -227,6 +230,57 @@ struct MainTabView: View {
                 StatusView()
             }
         }
+    }
+}
+
+// MARK: - Connection Status Banner
+
+struct ConnectionStatusBanner: View {
+    @Environment(AppViewModel.self) private var appViewModel
+
+    private var bannerState: BannerState? {
+        switch appViewModel.appState {
+        case .connecting:
+            return .init(message: "Reconnecting…", color: .orange, icon: "arrow.triangle.2.circlepath", spinning: true)
+        case .error(let msg):
+            return .init(message: msg, color: .red, icon: "exclamationmark.triangle.fill", spinning: false)
+        default:
+            return nil
+        }
+    }
+
+    var body: some View {
+        if let state = bannerState {
+            HStack(spacing: 6) {
+                if state.spinning {
+                    ProgressView()
+                        .scaleEffect(0.6)
+                        .tint(.white)
+                } else {
+                    Image(systemName: state.icon)
+                        .font(.caption2)
+                        .foregroundStyle(.white)
+                }
+                Text(state.message)
+                    .font(.caption2)
+                    .fontWeight(.medium)
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 5)
+            .frame(maxWidth: .infinity)
+            .background(state.color.opacity(0.9))
+            .transition(.move(edge: .top).combined(with: .opacity))
+            .animation(.easeInOut(duration: 0.25), value: bannerState?.message)
+        }
+    }
+
+    struct BannerState: Equatable {
+        let message: String
+        let color: Color
+        let icon: String
+        let spinning: Bool
     }
 }
 

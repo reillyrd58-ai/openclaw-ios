@@ -116,6 +116,11 @@ final class ChatViewModel {
     func handleChatEvent(eventName: String, payload: AnyCodable?) {
         guard let eventType = ChatEventType(rawValue: eventName) else { return }
 
+        // Filter events to the currently selected session only
+        if let payloadSessionKey = payload?.dictionaryValue?["sessionKey"] as? String {
+            guard payloadSessionKey == selectedSessionKey else { return }
+        }
+
         switch eventType {
         case .started:
             handleStarted(payload)

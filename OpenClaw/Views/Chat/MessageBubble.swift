@@ -76,58 +76,124 @@ struct MessageContent: View {
     let role: MessageRole
 
     var body: some View {
-        Text(attributedContent)
-            .font(.body)
-            .foregroundStyle(.primary)
-            .padding(12)
-            .background(backgroundColor)
-            .cornerRadius(12)
-            .textSelection(.enabled)
+        Group {
+            if hasCodeBlocks {
+                // Split into text/code block segments for proper rendering
+                CodeAwareMessageView(content: content)
+            } else {
+                Text(renderedMarkdown)
+                    .font(.body)
+                    .textSelection(.enabled)
+            }
+        }
+        .foregroundStyle(.primary)
+        .padding(12)
+        .background(backgroundColor)
+        .cornerRadius(12)
     }
 
     private var backgroundColor: Color {
         switch role {
-        case .user:
-            return .userBubble
-        case .assistant, .system, .tool:
-            return .assistantBubble
+        case .user:       return .userBubble
+        case .assistant, .system, .tool: return .assistantBubble
         }
     }
 
-    private var attributedContent: AttributedString {
-        // Basic markdown-like formatting
-        var result = AttributedString(content)
+    private var hasCodeBlocks: Bool {
+        content.contains("```")
+    }
 
-        // Code blocks (```...```)
-        if let codeBlockRegex = try? Regex("```[\\s\\S]*?```") {
-            for match in content.matches(of: codeBlockRegex) {
-                if let range = result.range(of: String(content[match.range])) {
-                    result[range].font = .system(.body, design: .monospaced)
-                    result[range].backgroundColor = Color.black.opacity(0.3)
+    private var renderedMarkdown: AttributedString {
+        let options = AttributedString.MarkdownParsingOptions(
+            interpretedSyntax: .inlineOnlyPreservingWhitespace
+        )
+        return (try? AttributedString(markdown: content, options: options))
+            ?? AttributedString(content)
+    }
+}
+
+// MARK: - Code-Aware Message View
+
+/// Renders a message that may contain fenced code blocks (``` ... ```).
+/// Text segments use native markdown; code blocks get a monospace dark background.
+struct CodeAwareMessageView: View {
+    let content: String
+
+    private var segments: [MessageSegment] {
+        var result: [MessageSegment] = []
+        var remaining = content
+
+        while !remaining.isEmpty {
+            if let startRange = remaining.range(of: "```") {
+                // Text before the block
+                let before = String(remaining[remaining.startIndex..<startRange.lowerBound])
+                if !before.isEmpty {
+                    result.append(.text(before))
                 }
+                remaining = String(remaining[startRange.upperBound...])
+
+                // Consume optional language tag on same line
+                if let newlineIdx = remaining.firstIndex(of: "\n") {
+                    remaining = String(remaining[remaining.index(after: newlineIdx)...])
+                }
+
+                // Find closing ```
+                if let endRange = remaining.range(of: "```") {
+                    let code = String(remaining[remaining.startIndex..<endRange.lowerBound])
+                        .trimmingCharacters(in: .init(charactersIn: "\n"))
+                    result.append(.code(code))
+                    remaining = String(remaining[endRange.upperBound...])
+                    if remaining.hasPrefix("\n") {
+                        remaining = String(remaining.dropFirst())
+                    }
+                } else {
+                    // Unclosed block — treat as text
+                    result.append(.text("```" + remaining))
+                    remaining = ""
+                }
+            } else {
+                result.append(.text(remaining))
+                remaining = ""
             }
         }
-
-        // Inline code (`...`)
-        if let inlineCodeRegex = try? Regex("`[^`]+`") {
-            for match in content.matches(of: inlineCodeRegex) {
-                if let range = result.range(of: String(content[match.range])) {
-                    result[range].font = .system(.caption, design: .monospaced)
-                    result[range].backgroundColor = Color.black.opacity(0.2)
-                }
-            }
-        }
-
-        // Bold (**...**)
-        if let boldRegex = try? Regex("\\*\\*[^*]+\\*\\*") {
-            for match in content.matches(of: boldRegex) {
-                if let range = result.range(of: String(content[match.range])) {
-                    result[range].font = .body.bold()
-                }
-            }
-        }
-
         return result
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(segments.indices, id: \.self) { i in
+                switch segments[i] {
+                case .text(let t):
+                    if !t.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        let options = AttributedString.MarkdownParsingOptions(
+                            interpretedSyntax: .inlineOnlyPreservingWhitespace
+                        )
+                        let rendered = (try? AttributedString(markdown: t, options: options))
+                            ?? AttributedString(t)
+                        Text(rendered)
+                            .font(.body)
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+
+                case .code(let c):
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        Text(c)
+                            .font(.system(.caption, design: .monospaced))
+                            .foregroundStyle(.primary)
+                            .textSelection(.enabled)
+                            .padding(10)
+                    }
+                    .background(Color.black.opacity(0.35))
+                    .cornerRadius(6)
+                }
+            }
+        }
+    }
+
+    enum MessageSegment {
+        case text(String)
+        case code(String)
     }
 }
 

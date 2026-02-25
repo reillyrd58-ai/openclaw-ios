@@ -27,7 +27,7 @@ struct ChannelsView: View {
             } else {
                 ForEach(channelsViewModel.channels) { channel in
                     NavigationLink {
-                        ChannelDetailView(channel: channel)
+                        ChannelDetailView(channelId: channel.id)
                     } label: {
                         ChannelRow(channel: channel)
                     }

@@ -32,11 +32,6 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         }
     }
 
-    func applicationWillResignActive(_ application: UIApplication) {
-        // Disconnect WebSocket when app goes to background
-    }
-
-    func applicationDidBecomeActive(_ application: UIApplication) {
-        // Reconnect WebSocket when app becomes active
-    }
+    // Reconnection on foreground/background is handled via SwiftUI scenePhase
+    // in OpenClawApp to avoid AppDelegate needing access to AppViewModel.
 }
