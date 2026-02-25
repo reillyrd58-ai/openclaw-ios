@@ -31,7 +31,7 @@ struct SessionsListView: View {
             } else {
                 ForEach(sessionsViewModel.sessions) { session in
                     NavigationLink {
-                        SessionDetailView(session: session)
+                        SessionDetailView(sessionKey: session.key)
                     } label: {
                         SessionRow(session: session, isSelected: session.key == chatViewModel.selectedSessionKey)
                     }

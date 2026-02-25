@@ -1,14 +1,35 @@
 import SwiftUI
 
 struct SessionDetailView: View {
-    let session: Session
+    let sessionKey: String
     @Environment(AppViewModel.self) private var appViewModel
 
     private var sessionsViewModel: SessionsViewModel {
         appViewModel.sessionsViewModel
     }
 
+    /// Always reads the freshest version of this session from the view model.
+    private var session: Session? {
+        sessionsViewModel.session(for: sessionKey)
+    }
+
     var body: some View {
+        Group {
+            if let session = session {
+                sessionBody(session)
+            } else {
+                ContentUnavailableView(
+                    "Session Not Found",
+                    systemImage: "bubble.left.and.bubble.right"
+                )
+            }
+        }
+        .navigationTitle(session?.displayName ?? "Session")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder
+    private func sessionBody(_ session: Session) -> some View {
         List {
             // Basic Info
             Section("Session Info") {
@@ -16,12 +37,20 @@ struct SessionDetailView: View {
                     Text(session.key)
                         .font(.system(.caption, design: .monospaced))
                         .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
                 }
 
                 LabeledContent("Name", value: session.name.isEmpty ? "Unnamed" : session.name)
 
                 if let channel = session.channel {
-                    LabeledContent("Channel", value: channel)
+                    LabeledContent("Channel") {
+                        HStack(spacing: 6) {
+                            Image(systemName: session.channelIcon)
+                                .foregroundStyle(.blue)
+                                .font(.caption)
+                            Text(channel.capitalized)
+                        }
+                    }
                 }
 
                 if let channelId = session.channelId {
@@ -29,6 +58,7 @@ struct SessionDetailView: View {
                         Text(channelId)
                             .font(.system(.caption, design: .monospaced))
                             .foregroundStyle(.secondary)
+                            .textSelection(.enabled)
                     }
                 }
 
@@ -40,14 +70,17 @@ struct SessionDetailView: View {
                 if let createdAt = session.createdAt {
                     LabeledContent("Created", value: createdAt.fullTimestampString)
                 }
-
                 LabeledContent("Last Activity", value: session.lastActivityString)
             }
 
-            // Model Settings
+            // Model & Settings
             Section("Settings") {
                 if let model = session.model {
-                    LabeledContent("Model", value: model)
+                    LabeledContent("Model") {
+                        Text(model)
+                            .font(.system(.caption, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 Toggle("Thinking Mode", isOn: Binding(
@@ -77,30 +110,17 @@ struct SessionDetailView: View {
                         appViewModel.selectedTab = .chat
                     }
                 } label: {
-                    Label("Open Chat", systemImage: "bubble.left.fill")
+                    Label("Open in Chat", systemImage: "bubble.left.fill")
                 }
+                .foregroundStyle(.blue)
             }
         }
-        .navigationTitle(session.displayName)
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 #Preview {
     NavigationStack {
-        SessionDetailView(session: Session(
-            id: "test-123",
-            key: "test-123",
-            name: "Test Session",
-            channel: "whatsapp",
-            channelId: "+1234567890",
-            createdAt: Date().addingTimeInterval(-86400),
-            lastActivityAt: Date().addingTimeInterval(-3600),
-            messageCount: 42,
-            model: "claude-3-opus",
-            thinking: true,
-            verbose: false
-        ))
+        SessionDetailView(sessionKey: "test-123")
     }
     .environment(AppViewModel())
 }
