@@ -158,7 +158,13 @@ final class AppViewModel {
             if case .pairing = appState {
                 // Don't override pairing state with error
             } else if state == .disconnected {
-                appState = .error(error)
+                // On auth errors, go back to setup so user can re-enter credentials
+                let lower = error.lowercased()
+                if lower.contains("unauthorized") || lower.contains("token_mismatch") || lower.contains("auth") {
+                    appState = .needsSetup
+                } else {
+                    appState = .error(error)
+                }
             }
         }
     }
@@ -204,8 +210,13 @@ final class AppViewModel {
             let response = try await gateway.send(method: "system-presence")
             if response.ok, let payload = response.payload {
                 let data = try JSONSerialization.data(withJSONObject: payload.value)
-                let decoded = try JSONDecoder().decode(SystemPresenceResponse.self, from: data)
-                connectedInstances = decoded.instances
+                // Response can be either { instances: [...] } or a bare array
+                if payload.arrayValue != nil {
+                    connectedInstances = try JSONDecoder().decode([PresenceInstance].self, from: data)
+                } else {
+                    let decoded = try JSONDecoder().decode(SystemPresenceResponse.self, from: data)
+                    connectedInstances = decoded.instances
+                }
             }
         } catch {
             print("[App] Failed to load presence: \(error)")

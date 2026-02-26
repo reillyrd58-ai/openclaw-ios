@@ -45,33 +45,53 @@ final class DeviceIdentity: @unchecked Sendable {
         return key.publicKey.rawRepresentation.base64EncodedString()
     }
 
-    /// Device ID derived from public key fingerprint (first 16 bytes of SHA256)
+    /// Device ID derived from public key fingerprint (full SHA256 hex, 64 chars — matches gateway)
     var deviceId: String {
         guard let key = privateKey else { return "unknown" }
         let hash = SHA256.hash(data: key.publicKey.rawRepresentation)
-        let bytes = Array(hash.prefix(16))
-        return bytes.map { String(format: "%02x", $0) }.joined()
+        return hash.map { String(format: "%02x", $0) }.joined()
     }
 
-    /// Sign a nonce string and return the signature in Base64
-    func sign(nonce: String) throws -> String {
+    /// Sign an arbitrary payload string and return the signature in Base64
+    private func sign(payload: String) throws -> String {
         guard let key = privateKey else {
             throw DeviceIdentityError.noPrivateKey
         }
-
-        guard let nonceData = nonce.data(using: .utf8) else {
+        guard let data = payload.data(using: .utf8) else {
             throw DeviceIdentityError.invalidNonce
         }
-
-        let signature = try key.signature(for: nonceData)
+        let signature = try key.signature(for: data)
         return signature.base64EncodedString()
     }
 
-    /// Create DeviceInfo for connect request
-    func createDeviceInfo(nonce: String, timestamp: Int64) throws -> DeviceInfo {
-        let signature = try sign(nonce: nonce)
+    /// Create DeviceInfo for connect request.
+    /// The signed payload format matches the gateway's `buildDeviceAuthPayload` (v2 protocol):
+    ///   "v2|{deviceId}|{clientId}|{clientMode}|{role}|{scopes}|{signedAtMs}|{token}|{nonce}"
+    func createDeviceInfo(
+        nonce: String,
+        timestamp: Int64,
+        token: String,
+        clientId: String = "openclaw-ios",
+        clientMode: String = "ui",
+        role: String = "operator",
+        scopes: [String] = ["operator.admin", "operator.read", "operator.write"]
+    ) throws -> DeviceInfo {
+        let id = deviceId
+        let payload = [
+            "v2",
+            id,
+            clientId,
+            clientMode,
+            role,
+            scopes.joined(separator: ","),
+            String(timestamp),
+            token,
+            nonce
+        ].joined(separator: "|")
+
+        let signature = try sign(payload: payload)
         return DeviceInfo(
-            id: deviceId,
+            id: id,
             publicKey: publicKeyBase64,
             signature: signature,
             signedAt: timestamp,

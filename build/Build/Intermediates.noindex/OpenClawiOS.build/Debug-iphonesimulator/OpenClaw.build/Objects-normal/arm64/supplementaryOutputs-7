@@ -1,0 +1,30 @@
+{
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Models/Node.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Node.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Node.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Node.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Node.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Node.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Views/Chat/MessageBubble.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/MessageBubble.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/MessageBubble.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/MessageBubble.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/MessageBubble.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/MessageBubble.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Views/Logs/LogsView.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/LogsView.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/LogsView.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/LogsView.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/LogsView.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/LogsView.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Views/Nodes/NodesView.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/NodesView.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/NodesView.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/NodesView.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/NodesView.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/NodesView.swiftdeps"
+  }
+}

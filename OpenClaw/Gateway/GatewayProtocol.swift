@@ -38,6 +38,7 @@ struct GatewayError: Decodable, Error, LocalizedError, Sendable {
     let code: String?
     let message: String?
     let data: AnyCodable?
+    let details: AnyCodable?  // gateway uses "details" (errorShape spread), not "data"
 
     var errorDescription: String? {
         message ?? code ?? "Unknown gateway error"
@@ -59,7 +60,7 @@ struct ConnectParams: Encodable {
     let scopes: [String] = ["operator.read", "operator.write", "operator.admin"]
     let caps: [String] = []
     let commands: [String] = []
-    let permissions: [String: String] = [:]
+    let permissions: [String: Bool] = [:]
     let auth: AuthInfo
     let locale: String = "en-US"
     let userAgent: String
@@ -70,7 +71,7 @@ struct ClientInfo: Encodable {
     let id: String = "openclaw-ios"
     let version: String = "1.0.0"
     let platform: String = "ios"
-    let mode: String = "operator"
+    let mode: String = "ui"
 }
 
 struct AuthInfo: Encodable {

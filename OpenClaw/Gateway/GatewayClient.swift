@@ -66,19 +66,25 @@ final class GatewayClient: ObservableObject {
     // MARK: - Connection Management
 
     func connect() async {
-        guard connectionState == .disconnected else { return }
+        guard connectionState == .disconnected else {
+            print("[Gateway DEBUG] connect() skipped — state is \(connectionState)")
+            return
+        }
 
         guard let urlString = GatewayAuth.shared.gatewayURL,
               let url = URL(string: urlString) else {
             lastError = "Invalid gateway URL"
+            print("[Gateway DEBUG] invalid URL: \(GatewayAuth.shared.gatewayURL ?? "nil")")
             return
         }
 
         guard GatewayAuth.shared.gatewayToken != nil else {
             lastError = "No gateway token configured"
+            print("[Gateway DEBUG] no token configured")
             return
         }
 
+        print("[Gateway DEBUG] connecting to \(urlString)")
         connectionState = .connecting
         lastError = nil
 
@@ -90,6 +96,7 @@ final class GatewayClient: ObservableObject {
         webSocketTask?.resume()
 
         connectionState = .waitingForChallenge
+        print("[Gateway DEBUG] WebSocket task resumed, waiting for challenge")
 
         // Start receive loop
         receiveTask = Task { [weak self] in
@@ -117,15 +124,29 @@ final class GatewayClient: ObservableObject {
     // MARK: - Receive Loop
 
     private func receiveLoop() async {
-        guard let task = webSocketTask else { return }
+        guard let task = webSocketTask else {
+            print("[Gateway DEBUG] receiveLoop: no webSocketTask")
+            return
+        }
 
+        print("[Gateway DEBUG] receiveLoop started")
         while !Task.isCancelled {
             do {
                 let message = try await task.receive()
+                print("[Gateway DEBUG] receiveLoop: got message")
                 await handleMessage(message)
             } catch {
                 if !Task.isCancelled {
-                    await handleDisconnection(error: error)
+                    // Check the closeCode/reason from the WebSocket task
+                    let closeReason = task.closeReason.flatMap { String(data: $0, encoding: .utf8) }
+                    let closeCode = task.closeCode
+                    let enrichedError: Error
+                    if let reason = closeReason, !reason.isEmpty {
+                        enrichedError = GatewayClientError.connectionClosed(code: closeCode.rawValue, reason: reason)
+                    } else {
+                        enrichedError = error
+                    }
+                    await handleDisconnection(error: enrichedError)
                 }
                 break
             }
@@ -133,7 +154,12 @@ final class GatewayClient: ObservableObject {
     }
 
     private func handleMessage(_ message: URLSessionWebSocketTask.Message) async {
-        guard case .string(let text) = message else { return }
+        guard case .string(let text) = message else {
+            print("[Gateway DEBUG] received non-string message")
+            return
+        }
+
+        print("[Gateway DEBUG] received message: \(text.prefix(200))")
 
         guard let data = text.data(using: .utf8) else { return }
 
@@ -166,7 +192,7 @@ final class GatewayClient: ObservableObject {
     private func handleEvent(_ event: GatewayEvent) async {
         switch event.event {
         case "connect.challenge":
-            await handleChallenge(event.payload)
+            handleChallenge(event.payload)
 
         case "pairing.approved":
             connectionState = .connected
@@ -198,18 +224,35 @@ final class GatewayClient: ObservableObject {
         }
     }
 
-    private func handleChallenge(_ payload: AnyCodable?) async {
+    private func handleChallenge(_ payload: AnyCodable?) {
         guard let payload = payload,
               let dict = payload.dictionaryValue,
-              let nonce = dict["nonce"] as? String,
-              let ts = dict["ts"] as? Int64 else {
+              let nonce = dict["nonce"] as? String else {
             lastError = "Invalid challenge payload"
             disconnect()
             return
         }
 
+        // JSON integers decode as Int in AnyCodable — coerce to Int64
+        let ts: Int64
+        if let v = dict["ts"] as? Int64 {
+            ts = v
+        } else if let v = dict["ts"] as? Int {
+            ts = Int64(v)
+        } else if let v = dict["ts"] as? Double {
+            ts = Int64(v)
+        } else {
+            lastError = "Invalid challenge payload (missing ts)"
+            disconnect()
+            return
+        }
+
         currentChallenge = ConnectChallenge(nonce: nonce, ts: ts)
-        await sendConnectRequest(nonce: nonce, timestamp: ts)
+        // Fire-and-forget: must NOT await here because the receive loop
+        // needs to keep running to process the connect response.
+        Task { [weak self] in
+            await self?.sendConnectRequest(nonce: nonce, timestamp: ts)
+        }
     }
 
     private func sendConnectRequest(nonce: String, timestamp: Int64) async {
@@ -220,18 +263,29 @@ final class GatewayClient: ObservableObject {
         }
 
         connectionState = .authenticating
+        
+        #if DEBUG
+        print("[Gateway DEBUG] token being sent: \(token.prefix(12))... (length: \(token.count))")
+        #endif
 
         do {
-            let deviceInfo = try DeviceIdentity.shared.createDeviceInfo(nonce: nonce, timestamp: timestamp)
-
             let params = ConnectParams(
                 client: ClientInfo(),
                 auth: AuthInfo(token: token),
                 userAgent: "openclaw-ios/1.0.0",
-                device: deviceInfo
+                device: try DeviceIdentity.shared.createDeviceInfo(
+                    nonce: nonce,
+                    timestamp: timestamp,
+                    token: token,
+                    clientId: "openclaw-ios",
+                    clientMode: "ui",
+                    role: "operator",
+                    scopes: ["operator.read", "operator.write", "operator.admin"]
+                )
             )
 
             let response = try await request(method: "connect", params: params)
+            print("[Gateway DEBUG] connect response: ok=\(response.ok) error=\(response.error?.message ?? "none")")
 
             if response.ok {
                 // Check for device token in response
@@ -245,13 +299,18 @@ final class GatewayClient: ObservableObject {
                 reconnectAttempts = 0
                 startPingLoop()
             } else if let error = response.error {
-                // Check if pairing is required
-                if error.code == "PAIRING_REQUIRED",
-                   let data = error.data?.dictionaryValue,
-                   let requestId = data["requestId"] as? String {
+                // Check if pairing is required (gateway sends code="NOT_PAIRED", requestId in details)
+                if error.code == "NOT_PAIRED",
+                   let details = (error.details ?? error.data)?.dictionaryValue,
+                   let requestId = details["requestId"] as? String {
                     connectionState = .waitingForPairing(requestId: requestId)
                 } else {
                     lastError = error.message ?? "Connection failed"
+                    // On auth errors, don't auto-reconnect — user needs to fix credentials
+                    if error.code == "UNAUTHORIZED" || error.code == "AUTH_FAILED" ||
+                       (error.message?.lowercased().contains("unauthorized") == true) {
+                        reconnectAttempts = maxReconnectAttempts // prevent auto-reconnect
+                    }
                     disconnect()
                 }
             }
@@ -269,7 +328,27 @@ final class GatewayClient: ObservableObject {
 
     private func handleDisconnection(error: Error) async {
         connectionState = .disconnected
-        lastError = error.localizedDescription
+        
+        // Check if this was an auth error (from close reason or error type)
+        let errorMsg = error.localizedDescription
+        let isAuthError = errorMsg.lowercased().contains("unauthorized") ||
+                          errorMsg.lowercased().contains("token_mismatch") ||
+                          errorMsg.lowercased().contains("auth")
+        
+        lastError = errorMsg
+
+        // Cancel any pending request continuations so they fail immediately
+        // instead of timing out after 30s (e.g. when gateway closes socket mid-handshake)
+        let pending = pendingRequests
+        pendingRequests = [:]
+        for (_, continuation) in pending {
+            continuation.resume(throwing: error)
+        }
+        
+        // Don't auto-reconnect on auth errors — user needs to fix credentials
+        if isAuthError {
+            reconnectAttempts = maxReconnectAttempts
+        }
 
         // Auto-reconnect with exponential backoff
         if !isReconnecting && reconnectAttempts < maxReconnectAttempts {
@@ -320,10 +399,21 @@ final class GatewayClient: ObservableObject {
 
         let request = GatewayRequest(method: method, params: params)
         let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
         let data = try encoder.encode(request)
         guard let jsonString = String(data: data, encoding: .utf8) else {
             throw GatewayClientError.encodingFailed
         }
+        
+        #if DEBUG
+        if method == "connect" {
+            let debugJson = String(jsonString.prefix(3000))
+            print("[Gateway DEBUG] connect request JSON: \(debugJson)")
+            // Also write to file for easier debugging
+            try? debugJson.write(toFile: "/tmp/openclaw-ios-connect.json", atomically: true, encoding: .utf8)
+            NSLog("[Gateway DEBUG] connect request written to /tmp/openclaw-ios-connect.json")
+        }
+        #endif
 
         return try await withCheckedThrowingContinuation { continuation in
             pendingRequests[request.id] = continuation
@@ -331,7 +421,9 @@ final class GatewayClient: ObservableObject {
             Task {
                 do {
                     try await task.send(.string(jsonString))
+                    print("[Gateway DEBUG] send completed for method=\(method) id=\(request.id.prefix(8))")
                 } catch {
+                    print("[Gateway DEBUG] send FAILED for method=\(method): \(error)")
                     if let cont = pendingRequests.removeValue(forKey: request.id) {
                         cont.resume(throwing: error)
                     }
@@ -362,6 +454,7 @@ enum GatewayClientError: Error, LocalizedError {
     case encodingFailed
     case timeout
     case invalidResponse
+    case connectionClosed(code: Int, reason: String)
 
     var errorDescription: String? {
         switch self {
@@ -373,6 +466,8 @@ enum GatewayClientError: Error, LocalizedError {
             return "Request timed out"
         case .invalidResponse:
             return "Invalid response from gateway"
+        case .connectionClosed(_, let reason):
+            return "Connection closed: \(reason)"
         }
     }
 }

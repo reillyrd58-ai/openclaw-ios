@@ -1,0 +1,30 @@
+{
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Models/ChatMessage.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChatMessage.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChatMessage.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChatMessage.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChatMessage.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChatMessage.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/ViewModels/ChannelsViewModel.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelsViewModel.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelsViewModel.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelsViewModel.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelsViewModel.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelsViewModel.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Views/Channels/ChannelsView.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelsView.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelsView.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelsView.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelsView.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelsView.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Views/Chat/ChatInputBar.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChatInputBar.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChatInputBar.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChatInputBar.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChatInputBar.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChatInputBar.swiftdeps"
+  }
+}

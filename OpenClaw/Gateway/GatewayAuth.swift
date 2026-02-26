@@ -27,12 +27,14 @@ final class GatewayAuth: @unchecked Sendable {
     // MARK: - Gateway Token
 
     var gatewayToken: String? {
-        get { keychain.loadString(key: .gatewayToken) }
+        get { keychain.loadString(key: .gatewayToken) ?? defaults.string(forKey: "gatewayToken") }
         set {
             if let token = newValue {
                 try? keychain.save(token, for: .gatewayToken)
+                defaults.set(token, forKey: "gatewayToken")
             } else {
                 keychain.delete(key: .gatewayToken)
+                defaults.removeObject(forKey: "gatewayToken")
             }
         }
     }

@@ -1,0 +1,30 @@
+{
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Models/Skill.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Skill.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Skill.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Skill.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Skill.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Skill.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Views/Chat/ToolCallCard.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ToolCallCard.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ToolCallCard.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ToolCallCard.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ToolCallCard.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ToolCallCard.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Views/Skills/SkillsView.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/SkillsView.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/SkillsView.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/SkillsView.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/SkillsView.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/SkillsView.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps"
+  }
+}

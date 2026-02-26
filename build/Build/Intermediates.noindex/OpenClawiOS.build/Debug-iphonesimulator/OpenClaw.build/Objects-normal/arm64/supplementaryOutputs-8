@@ -1,0 +1,30 @@
+{
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/App/OpenClawApp.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/OpenClawApp.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/OpenClawApp.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/OpenClawApp.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/OpenClawApp.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/OpenClawApp.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Models/Session.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Session.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Session.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Session.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Session.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Session.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Views/Root/PairingView.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/PairingView.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/PairingView.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/PairingView.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/PairingView.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/PairingView.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Views/Sessions/SessionDetailView.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/SessionDetailView.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/SessionDetailView.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/SessionDetailView.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/SessionDetailView.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/SessionDetailView.swiftdeps"
+  }
+}

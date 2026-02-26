@@ -1,0 +1,30 @@
+{
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/App/AppDelegate.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/AppDelegate.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/AppDelegate.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/AppDelegate.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/AppDelegate.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/AppDelegate.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Models/Channel.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Channel.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Channel.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Channel.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Channel.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/Channel.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/ViewModels/AppViewModel.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/AppViewModel.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/AppViewModel.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/AppViewModel.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/AppViewModel.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/AppViewModel.swiftdeps"
+  },
+  "/Users/rreilly/Projects/openclaw-ios/OpenClaw/Views/Channels/ChannelDetailView.swift" : {
+    "const-values" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelDetailView.swiftconstvalues",
+    "dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelDetailView.d",
+    "diagnostics" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelDetailView.dia",
+    "object" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelDetailView.o",
+    "swift-dependencies" : "/Users/rreilly/Projects/openclaw-ios/build/Build/Intermediates.noindex/OpenClawiOS.build/Debug-iphonesimulator/OpenClaw.build/Objects-normal/arm64/ChannelDetailView.swiftdeps"
+  }
+}

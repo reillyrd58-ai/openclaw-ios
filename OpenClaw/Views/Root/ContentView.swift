@@ -180,6 +180,7 @@ struct MainTabView: View {
             .tabItem {
                 Label(Tab.tools.title, systemImage: Tab.tools.icon)
             }
+            .badge(appViewModel.execApprovals.isEmpty ? 0 : appViewModel.execApprovals.count)
             .tag(Tab.tools)
 
             NavigationStack {
