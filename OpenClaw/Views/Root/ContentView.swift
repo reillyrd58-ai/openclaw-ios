@@ -19,7 +19,7 @@ struct ContentView: View {
                 PairingView(requestId: requestId)
 
             case .connected:
-                MainTabView()
+                MainNavigationView()
 
             case .error(let message):
                 ErrorView(message: message)
@@ -111,20 +111,96 @@ struct ErrorView: View {
     }
 }
 
-// MARK: - Main Tab View
+// MARK: - Sidebar Navigation Item
 
-struct MainTabView: View {
+enum SidebarItem: String, Hashable, CaseIterable {
+    // Chat
+    case chat
+
+    // Control
+    case overview
+    case channels
+    case instances
+    case sessions
+    case cronJobs
+
+    // Agent
+    case agents
+    case skills
+    case nodes
+
+    // Settings
+    case config
+    case debug
+    case logs
+
+    var title: String {
+        switch self {
+        case .chat: return "Chat"
+        case .overview: return "Overview"
+        case .channels: return "Channels"
+        case .instances: return "Instances"
+        case .sessions: return "Sessions"
+        case .cronJobs: return "Cron Jobs"
+        case .agents: return "Agents"
+        case .skills: return "Skills"
+        case .nodes: return "Nodes"
+        case .config: return "Config"
+        case .debug: return "Debug"
+        case .logs: return "Logs"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .chat: return "bubble.left.fill"
+        case .overview: return "chart.bar.fill"
+        case .channels: return "antenna.radiowaves.left.and.right"
+        case .instances: return "circle.dotted.circle"
+        case .sessions: return "text.bubble"
+        case .cronJobs: return "clock.arrow.2.circlepath"
+        case .agents: return "cpu"
+        case .skills: return "hammer.fill"
+        case .nodes: return "server.rack"
+        case .config: return "gearshape.fill"
+        case .debug: return "ant.fill"
+        case .logs: return "doc.text.fill"
+        }
+    }
+
+    var section: SidebarSection {
+        switch self {
+        case .chat: return .chat
+        case .overview, .channels, .instances, .sessions, .cronJobs: return .control
+        case .agents, .skills, .nodes: return .agent
+        case .config, .debug, .logs: return .settings
+        }
+    }
+}
+
+enum SidebarSection: String, CaseIterable {
+    case chat = "Chat"
+    case control = "Control"
+    case agent = "Agent"
+    case settings = "Settings"
+
+    var items: [SidebarItem] {
+        SidebarItem.allCases.filter { $0.section == self }
+    }
+}
+
+// MARK: - Main Navigation View
+
+struct MainNavigationView: View {
     @Environment(AppViewModel.self) private var appViewModel
 
     var body: some View {
         @Bindable var vm = appViewModel
 
-        Group {
-            if UIDevice.current.userInterfaceIdiom == .pad {
-                iPadSidebarView()
-            } else {
-                iPhoneTabView()
-            }
+        NavigationSplitView {
+            SidebarView()
+        } detail: {
+            DetailView()
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             ConnectionStatusBanner()
@@ -135,102 +211,295 @@ struct MainTabView: View {
             }
         }
     }
+}
 
-    @ViewBuilder
-    private func iPhoneTabView() -> some View {
-        TabView(selection: Binding(
-            get: { appViewModel.selectedTab },
-            set: { appViewModel.selectedTab = $0 }
+// MARK: - Sidebar View
+
+struct SidebarView: View {
+    @Environment(AppViewModel.self) private var appViewModel
+
+    var body: some View {
+        @Bindable var vm = appViewModel
+
+        List(selection: Binding(
+            get: { appViewModel.selectedSidebarItem },
+            set: { if let item = $0 { appViewModel.selectedSidebarItem = item } }
         )) {
-            NavigationStack {
-                ChatView()
-            }
-            .tabItem {
-                Label(Tab.chat.title, systemImage: Tab.chat.icon)
-            }
-            .tag(Tab.chat)
-
-            NavigationStack {
-                SessionsListView()
-            }
-            .tabItem {
-                Label(Tab.sessions.title, systemImage: Tab.sessions.icon)
-            }
-            .tag(Tab.sessions)
-
-            NavigationStack {
-                ChannelsView()
-            }
-            .tabItem {
-                Label(Tab.channels.title, systemImage: Tab.channels.icon)
-            }
-            .tag(Tab.channels)
-
-            NavigationStack {
-                ConfigView()
-            }
-            .tabItem {
-                Label(Tab.config.title, systemImage: Tab.config.icon)
-            }
-            .tag(Tab.config)
-
-            NavigationStack {
-                ToolsView()
-            }
-            .tabItem {
-                Label(Tab.tools.title, systemImage: Tab.tools.icon)
-            }
-            .badge(appViewModel.execApprovals.isEmpty ? 0 : appViewModel.execApprovals.count)
-            .tag(Tab.tools)
-
-            NavigationStack {
-                StatusView()
-            }
-            .tabItem {
-                Label(Tab.status.title, systemImage: Tab.status.icon)
-            }
-            .tag(Tab.status)
-        }
-    }
-
-    @ViewBuilder
-    private func iPadSidebarView() -> some View {
-        NavigationSplitView {
-            List(selection: Binding(
-                get: { appViewModel.selectedTab },
-                set: { if let tab = $0 { appViewModel.selectedTab = tab } }
-            )) {
-                ForEach(Tab.allCases, id: \.self) { tab in
-                    Label(tab.title, systemImage: tab.icon)
-                        .tag(tab)
-                }
-            }
-            .navigationTitle("OpenClaw")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        appViewModel.showSettings = true
-                    } label: {
-                        Image(systemName: "gearshape")
+            ForEach(SidebarSection.allCases, id: \.self) { section in
+                Section(section.rawValue) {
+                    ForEach(section.items, id: \.self) { item in
+                        Label(item.title, systemImage: item.icon)
+                            .tag(item)
                     }
                 }
             }
-        } detail: {
-            switch appViewModel.selectedTab {
-            case .chat:
-                ChatView()
-            case .sessions:
-                SessionsListView()
-            case .channels:
-                ChannelsView()
-            case .config:
-                ConfigView()
-            case .tools:
-                ToolsView()
-            case .status:
-                StatusView()
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle("OpenClaw")
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(Color.green)
+                        .frame(width: 8, height: 8)
+                    Text("Connected")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    appViewModel.showSettings = true
+                } label: {
+                    Image(systemName: "gearshape")
+                }
             }
         }
+    }
+}
+
+// MARK: - Detail View
+
+struct DetailView: View {
+    @Environment(AppViewModel.self) private var appViewModel
+
+    var body: some View {
+        switch appViewModel.selectedSidebarItem {
+        case .chat:
+            ChatView()
+        case .overview:
+            OverviewView()
+        case .channels:
+            ChannelsView()
+        case .instances:
+            InstancesView()
+        case .sessions:
+            SessionsListView()
+        case .cronJobs:
+            CronListView()
+        case .agents:
+            AgentsView()
+        case .skills:
+            SkillsView()
+        case .nodes:
+            NodesView()
+        case .config:
+            ConfigView()
+        case .debug:
+            DebugView()
+        case .logs:
+            LogsView()
+        }
+    }
+}
+
+// MARK: - Overview View
+
+struct OverviewView: View {
+    @Environment(AppViewModel.self) private var appViewModel
+
+    var body: some View {
+        List {
+            Section("Gateway") {
+                if let status = appViewModel.systemStatus {
+                    LabeledContent("Version", value: status.version)
+                    LabeledContent("Uptime", value: status.uptimeString)
+                    LabeledContent("Status", value: status.status)
+                } else {
+                    ProgressView()
+                }
+            }
+
+            Section("Health") {
+                HStack {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(.green)
+                    Text("Gateway Online")
+                }
+                LabeledContent("Instances", value: "\(appViewModel.connectedInstances.count)")
+                LabeledContent("Models", value: "\(appViewModel.availableModels.count)")
+            }
+
+            Section("Available Models (\(appViewModel.availableModels.count))") {
+                ForEach(appViewModel.availableModels) { model in
+                    HStack {
+                        Circle()
+                            .fill(model.available == true ? Color.green : Color.red)
+                            .frame(width: 8, height: 8)
+                        VStack(alignment: .leading) {
+                            Text(model.name ?? model.id)
+                                .font(.body)
+                            if let provider = model.provider {
+                                Text(provider)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .navigationTitle("Overview")
+        .refreshable {
+            await appViewModel.loadSystemStatus()
+            await appViewModel.loadPresence()
+            await appViewModel.loadModels()
+        }
+    }
+}
+
+// MARK: - Instances View
+
+struct InstancesView: View {
+    @Environment(AppViewModel.self) private var appViewModel
+
+    var body: some View {
+        List {
+            if appViewModel.connectedInstances.isEmpty {
+                ContentUnavailableView(
+                    "No Instances",
+                    systemImage: "circle.dotted.circle",
+                    description: Text("No other instances are connected to the gateway")
+                )
+            } else {
+                ForEach(appViewModel.connectedInstances) { instance in
+                    HStack(spacing: 12) {
+                        Image(systemName: platformIcon(for: instance.platform))
+                            .font(.title2)
+                            .foregroundStyle(.blue)
+                            .frame(width: 36)
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(instance.host ?? "Unknown")
+                                .font(.headline)
+                            if let platform = instance.platform {
+                                Text(platform)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            if let version = instance.version {
+                                Text("v\(version)")
+                                    .font(.caption2)
+                                    .foregroundStyle(.tertiary)
+                            }
+                        }
+
+                        Spacer()
+
+                        if let role = instance.role {
+                            Text(role)
+                                .font(.caption)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(Color.blue.opacity(0.15))
+                                .foregroundStyle(.blue)
+                                .clipShape(Capsule())
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+            }
+        }
+        .navigationTitle("Instances")
+        .refreshable {
+            await appViewModel.loadPresence()
+        }
+    }
+
+    private func platformIcon(for platform: String?) -> String {
+        guard let platform = platform?.lowercased() else { return "desktopcomputer" }
+        if platform.contains("macos") || platform.contains("darwin") { return "laptopcomputer" }
+        if platform.contains("ios") { return "iphone" }
+        if platform.contains("linux") { return "server.rack" }
+        return "desktopcomputer"
+    }
+}
+
+// MARK: - Agents View
+
+struct AgentsView: View {
+    var body: some View {
+        List {
+            HStack(spacing: 12) {
+                Image(systemName: "cpu")
+                    .font(.title2)
+                    .foregroundStyle(.purple)
+                    .frame(width: 36)
+                VStack(alignment: .leading) {
+                    Text("main")
+                        .font(.headline)
+                    Text("Default agent")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Circle()
+                    .fill(Color.green)
+                    .frame(width: 8, height: 8)
+            }
+            .padding(.vertical, 4)
+        }
+        .navigationTitle("Agents")
+    }
+}
+
+// MARK: - Debug View
+
+struct DebugView: View {
+    @Environment(AppViewModel.self) private var appViewModel
+
+    var body: some View {
+        List {
+            Section("Connection") {
+                LabeledContent("Gateway URL", value: GatewayAuth.shared.gatewayURL ?? "Not set")
+                LabeledContent("Connection State", value: String(describing: GatewayClient.shared.connectionState))
+                LabeledContent("Device ID", value: String(DeviceIdentity.shared.deviceId.prefix(16)) + "…")
+            }
+
+            Section("Exec Approvals") {
+                if appViewModel.execApprovals.isEmpty {
+                    Text("No pending approvals")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(appViewModel.execApprovals) { approval in
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                Image(systemName: "terminal")
+                                    .foregroundStyle(.orange)
+                                Text(approval.tool ?? "Unknown Tool")
+                                    .font(.headline)
+                            }
+
+                            if let command = approval.command {
+                                Text(command)
+                                    .font(.system(.caption, design: .monospaced))
+                                    .foregroundStyle(.secondary)
+                            }
+
+                            HStack {
+                                Button("Approve") {
+                                    Task {
+                                        await appViewModel.resolveApproval(approval, approved: true)
+                                    }
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .tint(.green)
+
+                                Button("Deny") {
+                                    Task {
+                                        await appViewModel.resolveApproval(approval, approved: false)
+                                    }
+                                }
+                                .buttonStyle(.bordered)
+                                .tint(.red)
+                            }
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
+            }
+        }
+        .navigationTitle("Debug")
     }
 }
 
@@ -282,184 +551,6 @@ struct ConnectionStatusBanner: View {
         let color: Color
         let icon: String
         let spinning: Bool
-    }
-}
-
-// MARK: - Tools View (Container)
-
-struct ToolsView: View {
-    var body: some View {
-        List {
-            NavigationLink {
-                NodesView()
-            } label: {
-                Label("Nodes", systemImage: "server.rack")
-            }
-
-            NavigationLink {
-                ExecApprovalsView()
-            } label: {
-                Label("Exec Approvals", systemImage: "checkmark.shield")
-            }
-
-            NavigationLink {
-                LogsView()
-            } label: {
-                Label("Logs", systemImage: "doc.text")
-            }
-        }
-        .navigationTitle("Tools")
-    }
-}
-
-// MARK: - Status View
-
-struct StatusView: View {
-    @Environment(AppViewModel.self) private var appViewModel
-
-    var body: some View {
-        List {
-            Section("Gateway") {
-                if let status = appViewModel.systemStatus {
-                    LabeledContent("Version", value: status.version)
-                    LabeledContent("Uptime", value: status.uptimeString)
-                    LabeledContent("Status", value: status.status)
-                } else {
-                    Text("Loading...")
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            Section("Connected Instances (\(appViewModel.connectedInstances.count))") {
-                if appViewModel.connectedInstances.isEmpty {
-                    Text("No other instances connected")
-                        .foregroundStyle(.secondary)
-                } else {
-                    ForEach(appViewModel.connectedInstances) { instance in
-                        HStack {
-                            Image(systemName: platformIcon(for: instance.platform))
-                                .foregroundStyle(.blue)
-                            VStack(alignment: .leading) {
-                                Text(instance.host ?? instance.id.prefix(8).description)
-                                    .font(.body)
-                                if let role = instance.role {
-                                    Text(role)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            Section("Available Models (\(appViewModel.availableModels.count))") {
-                if appViewModel.availableModels.isEmpty {
-                    Text("No models available")
-                        .foregroundStyle(.secondary)
-                } else {
-                    ForEach(appViewModel.availableModels) { model in
-                        HStack {
-                            Circle()
-                                .fill(model.available == true ? Color.green : Color.red)
-                                .frame(width: 8, height: 8)
-                            VStack(alignment: .leading) {
-                                Text(model.name ?? model.id)
-                                    .font(.body)
-                                if let provider = model.provider {
-                                    Text(provider)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        .navigationTitle("Status")
-        .refreshable {
-            await appViewModel.loadSystemStatus()
-            await appViewModel.loadPresence()
-            await appViewModel.loadModels()
-        }
-    }
-
-    private func platformIcon(for platform: String?) -> String {
-        guard let platform = platform?.lowercased() else { return "desktopcomputer" }
-        switch platform {
-        case "ios":
-            return "iphone"
-        case "macos", "darwin":
-            return "laptopcomputer"
-        case "web":
-            return "globe"
-        case "cli":
-            return "terminal"
-        default:
-            return "desktopcomputer"
-        }
-    }
-}
-
-// MARK: - Exec Approvals View
-
-struct ExecApprovalsView: View {
-    @Environment(AppViewModel.self) private var appViewModel
-
-    var body: some View {
-        List {
-            if appViewModel.execApprovals.isEmpty {
-                ContentUnavailableView(
-                    "No Pending Approvals",
-                    systemImage: "checkmark.shield",
-                    description: Text("Execution approval requests will appear here")
-                )
-            } else {
-                ForEach(appViewModel.execApprovals) { approval in
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Image(systemName: "terminal")
-                                .foregroundStyle(.orange)
-                            Text(approval.tool ?? "Unknown Tool")
-                                .font(.headline)
-                        }
-
-                        if let command = approval.command {
-                            Text(command)
-                                .font(.system(.caption, design: .monospaced))
-                                .foregroundStyle(.secondary)
-                        }
-
-                        if let description = approval.description {
-                            Text(description)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-
-                        HStack {
-                            Button("Approve") {
-                                Task {
-                                    await appViewModel.resolveApproval(approval, approved: true)
-                                }
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .tint(.green)
-
-                            Button("Deny") {
-                                Task {
-                                    await appViewModel.resolveApproval(approval, approved: false)
-                                }
-                            }
-                            .buttonStyle(.bordered)
-                            .tint(.red)
-                        }
-                    }
-                    .padding(.vertical, 4)
-                }
-            }
-        }
-        .navigationTitle("Exec Approvals")
     }
 }
 

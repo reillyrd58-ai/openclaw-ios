@@ -22,6 +22,7 @@ final class AppViewModel {
 
     var appState: AppState = .loading
     var selectedTab: Tab = .chat
+    var selectedSidebarItem: SidebarItem = .chat
     var showSettings = false
 
     // Child view models
