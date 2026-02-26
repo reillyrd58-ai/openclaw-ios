@@ -326,6 +326,7 @@ enum ChatEventType: String {
     case toolEnd = "chat.tool.end"
     case thinking = "chat.thinking"
     case completed = "chat.completed"
+    case final_ = "chat.final"
     case error = "chat.error"
     case aborted = "chat.aborted"
 }

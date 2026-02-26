@@ -92,10 +92,12 @@ final class ChatViewModel {
             ]
 
             let response = try await gateway.request(method: "chat.send", params: params)
+            print("[Chat] chat.send response: ok=\(response.ok)")
 
             if response.ok, let payload = response.payload {
                 if let runId = payload.dictionaryValue?["runId"] as? String {
                     currentRunId = runId
+                    print("[Chat] runId=\(runId), waiting for stream events...")
                 }
             } else if let err = response.error {
                 error = err.message
@@ -127,7 +129,11 @@ final class ChatViewModel {
     // MARK: - Event Handling
 
     func handleChatEvent(eventName: String, payload: AnyCodable?) {
-        guard let eventType = ChatEventType(rawValue: eventName) else { return }
+        print("[Chat] event: \(eventName)")
+        guard let eventType = ChatEventType(rawValue: eventName) else {
+            print("[Chat] unknown event type: \(eventName)")
+            return
+        }
 
         // Filter events to the currently selected session only
         if let payloadSessionKey = payload?.dictionaryValue?["sessionKey"] as? String {
@@ -147,7 +153,7 @@ final class ChatViewModel {
             handleToolEnd(payload)
         case .thinking:
             handleThinking(payload)
-        case .completed:
+        case .completed, .final_:
             handleCompleted(payload)
         case .error:
             handleError(payload)

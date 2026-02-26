@@ -202,6 +202,14 @@ final class GatewayClient: ObservableObject {
             lastError = "Pairing was rejected"
             disconnect()
 
+        case "chat":
+            // Gateway sends event "chat" with state in payload (delta, completed, etc.)
+            if let state = event.payload?.dictionaryValue?["state"] as? String {
+                onChatEvent?("chat.\(state)", event.payload)
+            } else {
+                onChatEvent?("chat", event.payload)
+            }
+
         case let eventName where eventName.hasPrefix("chat."):
             onChatEvent?(eventName, event.payload)
 

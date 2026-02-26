@@ -197,10 +197,8 @@ struct MainNavigationView: View {
     var body: some View {
         @Bindable var vm = appViewModel
 
-        NavigationSplitView {
+        NavigationStack {
             SidebarView()
-        } detail: {
-            DetailView()
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             ConnectionStatusBanner()
@@ -219,23 +217,22 @@ struct SidebarView: View {
     @Environment(AppViewModel.self) private var appViewModel
 
     var body: some View {
-        @Bindable var vm = appViewModel
-
-        List(selection: Binding(
-            get: { appViewModel.selectedSidebarItem },
-            set: { if let item = $0 { appViewModel.selectedSidebarItem = item } }
-        )) {
+        List {
             ForEach(SidebarSection.allCases, id: \.self) { section in
                 Section(section.rawValue) {
                     ForEach(section.items, id: \.self) { item in
-                        Label(item.title, systemImage: item.icon)
-                            .tag(item)
+                        NavigationLink(value: item) {
+                            Label(item.title, systemImage: item.icon)
+                        }
                     }
                 }
             }
         }
         .listStyle(.insetGrouped)
         .navigationTitle("OpenClaw")
+        .navigationDestination(for: SidebarItem.self) { item in
+            DetailView(item: item)
+        }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 HStack(spacing: 6) {
@@ -261,10 +258,10 @@ struct SidebarView: View {
 // MARK: - Detail View
 
 struct DetailView: View {
-    @Environment(AppViewModel.self) private var appViewModel
+    let item: SidebarItem
 
     var body: some View {
-        switch appViewModel.selectedSidebarItem {
+        switch item {
         case .chat:
             ChatView()
         case .overview:
