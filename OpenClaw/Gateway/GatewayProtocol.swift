@@ -243,11 +243,23 @@ struct SystemPresenceResponse: Decodable {
 }
 
 struct PresenceInstance: Decodable, Identifiable {
-    let id: String
-    let client: String?
+    let host: String?
+    let ip: String?
+    let version: String?
     let platform: String?
-    let connectedAt: Int64?
+    let deviceFamily: String?
+    let mode: String?
     let role: String?
+    let connectedAt: Int64?
+
+    var id: String {
+        // Gateway doesn't send an id; synthesize from host+ip
+        "\(host ?? "unknown")-\(ip ?? UUID().uuidString)"
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case host, ip, version, platform, deviceFamily, mode, role, connectedAt
+    }
 }
 
 struct ModelsListResponse: Decodable {
@@ -362,13 +374,41 @@ struct ChatCompletedPayload: Decodable {
 struct ChatMessageData: Decodable, Identifiable {
     let id: String?
     let role: String
-    let content: String?
+    let rawContent: AnyCodable?
     let timestamp: Int64?
     let toolCalls: [ToolCallData]?
     let thinking: String?
+    let stopReason: String?
 
     var messageId: String {
         id ?? UUID().uuidString
+    }
+
+    /// Extract text content from either a plain string or Anthropic content blocks array
+    var content: String? {
+        guard let raw = rawContent else { return nil }
+        // Plain string
+        if let str = raw.stringValue {
+            return str
+        }
+        // Array of content blocks: [{"type":"text","text":"..."}, ...]
+        if let blocks = raw.arrayValue {
+            let texts: [String] = blocks.compactMap { block in
+                if let dict = block as? [String: Any],
+                   let type = dict["type"] as? String, type == "text",
+                   let text = dict["text"] as? String {
+                    return text
+                }
+                return nil
+            }
+            return texts.joined(separator: "\n")
+        }
+        return nil
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case id, role, timestamp, toolCalls, thinking, stopReason
+        case rawContent = "content"
     }
 }
 

@@ -42,8 +42,21 @@ final class ChatViewModel {
                 // Parse messages from response
                 if let messagesArray = payload.dictionaryValue?["messages"] as? [[String: Any]] {
                     let data = try JSONSerialization.data(withJSONObject: messagesArray)
-                    let chatMessages = try JSONDecoder().decode([ChatMessageData].self, from: data)
-                    messages = chatMessages.map { ChatMessage.from(data: $0) }
+                    do {
+                        let chatMessages = try JSONDecoder().decode([ChatMessageData].self, from: data)
+                        messages = chatMessages.map { ChatMessage.from(data: $0) }
+                    } catch {
+                        // Log the first message to diagnose parsing failures
+                        if let first = messagesArray.first {
+                            print("[Chat] Failed to decode messages: \(error)")
+                            print("[Chat] First message keys: \(first.keys.sorted())")
+                            print("[Chat] First message sample: \(String(describing: first).prefix(500))")
+                        }
+                        throw error
+                    }
+                } else {
+                    print("[Chat] payload.dictionaryValue keys: \(payload.dictionaryValue?.keys.sorted() ?? [])")
+                    print("[Chat] messages type: \(type(of: payload.dictionaryValue?["messages"] ?? "nil"))")
                 }
             } else if let err = response.error {
                 error = err.message

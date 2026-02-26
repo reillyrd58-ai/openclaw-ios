@@ -340,7 +340,7 @@ struct StatusView: View {
                             Image(systemName: platformIcon(for: instance.platform))
                                 .foregroundStyle(.blue)
                             VStack(alignment: .leading) {
-                                Text(instance.client ?? instance.id.prefix(8).description)
+                                Text(instance.host ?? instance.id.prefix(8).description)
                                     .font(.body)
                                 if let role = instance.role {
                                     Text(role)
