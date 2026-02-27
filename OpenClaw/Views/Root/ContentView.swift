@@ -189,69 +189,226 @@ enum SidebarSection: String, CaseIterable {
     }
 }
 
-// MARK: - Main Navigation View
+// MARK: - Main Navigation View (Bottom Tab Bar)
 
 struct MainNavigationView: View {
     @Environment(AppViewModel.self) private var appViewModel
+    @State private var selectedTab: TabItem = .chat
 
     var body: some View {
-        @Bindable var vm = appViewModel
+        ZStack(alignment: .top) {
+            TabView(selection: $selectedTab) {
+                // 1. Chat (default)
+                NavigationStack {
+                    ChatView()
+                }
+                .tabItem {
+                    Label("Chat", systemImage: "bubble.left.fill")
+                }
+                .tag(TabItem.chat)
 
-        NavigationStack {
-            SidebarView()
-        }
-        .safeAreaInset(edge: .top, spacing: 0) {
-            ConnectionStatusBanner()
-        }
-        .sheet(isPresented: $vm.showSettings) {
-            NavigationStack {
-                SettingsView()
+                // 2. Sessions
+                NavigationStack {
+                    SessionsListView()
+                }
+                .tabItem {
+                    Label("Sessions", systemImage: "text.bubble")
+                }
+                .tag(TabItem.sessions)
+
+                // 3. Dashboard
+                NavigationStack {
+                    DashboardTabView()
+                }
+                .tabItem {
+                    Label("Dashboard", systemImage: "chart.bar.fill")
+                }
+                .tag(TabItem.dashboard)
+
+                // 4. Tools
+                NavigationStack {
+                    ToolsTabView()
+                }
+                .tabItem {
+                    Label("Tools", systemImage: "hammer.fill")
+                }
+                .tag(TabItem.tools)
+
+                // 5. Settings
+                NavigationStack {
+                    SettingsTabView()
+                }
+                .tabItem {
+                    Label("Settings", systemImage: "gearshape.fill")
+                }
+                .tag(TabItem.settings)
             }
+
+            ConnectionStatusBanner()
         }
     }
 }
 
-// MARK: - Sidebar View
+// MARK: - Tab Items
 
-struct SidebarView: View {
+enum TabItem: Int, Hashable {
+    case chat = 0
+    case sessions
+    case dashboard
+    case tools
+    case settings
+}
+
+// MARK: - Dashboard Tab (Overview + Channels + Nodes)
+
+struct DashboardTabView: View {
     @Environment(AppViewModel.self) private var appViewModel
 
     var body: some View {
         List {
-            ForEach(SidebarSection.allCases, id: \.self) { section in
-                Section(section.rawValue) {
-                    ForEach(section.items, id: \.self) { item in
-                        NavigationLink(value: item) {
-                            Label(item.title, systemImage: item.icon)
+            // Overview section
+            Section("Gateway") {
+                if let status = appViewModel.systemStatus {
+                    LabeledContent("Version", value: status.version)
+                    LabeledContent("Uptime", value: status.uptimeString)
+                    LabeledContent("Status", value: status.status)
+                } else {
+                    ProgressView()
+                }
+            }
+
+            Section("Health") {
+                HStack {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(.green)
+                    Text("Gateway Online")
+                }
+                LabeledContent("Instances", value: "\(appViewModel.connectedInstances.count)")
+                LabeledContent("Models", value: "\(appViewModel.availableModels.count)")
+            }
+
+            // Channels
+            Section {
+                NavigationLink {
+                    ChannelsView()
+                } label: {
+                    Label("Channels", systemImage: "antenna.radiowaves.left.and.right")
+                }
+            }
+
+            // Instances
+            Section {
+                NavigationLink {
+                    InstancesView()
+                } label: {
+                    Label("Instances", systemImage: "circle.dotted.circle")
+                }
+            }
+
+            // Nodes
+            Section {
+                NavigationLink {
+                    NodesView()
+                } label: {
+                    Label("Nodes", systemImage: "server.rack")
+                }
+            }
+
+            // Models
+            Section("Models (\(appViewModel.availableModels.count))") {
+                ForEach(appViewModel.availableModels) { model in
+                    HStack {
+                        Circle()
+                            .fill(model.available == true ? Color.green : Color.red)
+                            .frame(width: 8, height: 8)
+                        VStack(alignment: .leading) {
+                            Text(model.name ?? model.id)
+                                .font(.body)
+                            if let provider = model.provider {
+                                Text(provider)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
                 }
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("OpenClaw")
-        .navigationDestination(for: SidebarItem.self) { item in
-            DetailView(item: item)
+        .navigationTitle("Dashboard")
+        .refreshable {
+            await appViewModel.loadSystemStatus()
+            await appViewModel.loadPresence()
+            await appViewModel.loadModels()
         }
-        .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                HStack(spacing: 6) {
-                    Circle()
-                        .fill(Color.green)
-                        .frame(width: 8, height: 8)
-                    Text("Connected")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    appViewModel.showSettings = true
+    }
+}
+
+// MARK: - Tools Tab (Skills + Cron + Agents)
+
+struct ToolsTabView: View {
+    var body: some View {
+        List {
+            Section {
+                NavigationLink {
+                    SkillsView()
                 } label: {
-                    Image(systemName: "gearshape")
+                    Label("Skills", systemImage: "hammer.fill")
+                }
+
+                NavigationLink {
+                    CronListView()
+                } label: {
+                    Label("Cron Jobs", systemImage: "clock.arrow.2.circlepath")
+                }
+
+                NavigationLink {
+                    AgentsView()
+                } label: {
+                    Label("Agents", systemImage: "cpu")
                 }
             }
         }
+        .listStyle(.insetGrouped)
+        .navigationTitle("Tools")
+    }
+}
+
+// MARK: - Settings Tab (Config + Logs + Debug)
+
+struct SettingsTabView: View {
+    var body: some View {
+        List {
+            Section {
+                NavigationLink {
+                    ConfigView()
+                } label: {
+                    Label("Config", systemImage: "gearshape.fill")
+                }
+
+                NavigationLink {
+                    LogsView()
+                } label: {
+                    Label("Logs", systemImage: "doc.text.fill")
+                }
+
+                NavigationLink {
+                    DebugView()
+                } label: {
+                    Label("Debug", systemImage: "ant.fill")
+                }
+            }
+
+            Section {
+                NavigationLink {
+                    SettingsView()
+                } label: {
+                    Label("Connection", systemImage: "wifi")
+                }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle("Settings")
     }
 }
 

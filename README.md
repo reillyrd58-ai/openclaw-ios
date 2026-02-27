@@ -13,6 +13,12 @@ A native iOS client for [OpenClaw](https://github.com/openclaw/openclaw) — con
 - **Nodes** — See connected devices and their status
 - **Skills** — Browse installed agent skills
 
+## Screenshots
+
+| Chat | Dashboard |
+|------|-----------|
+| ![Chat](screenshots/chat-tab.png) | ![Dashboard](screenshots/dashboard-tab.png) |
+
 ## Requirements
 
 - iOS 18.0+
@@ -53,7 +59,7 @@ OpenClaw/
 ├── Models/                 # Domain models (Session, Channel, ChatMessage, etc.)
 ├── ViewModels/             # ObservableObject view models (chat, sessions, channels, etc.)
 ├── Views/
-│   ├── Root/               # ContentView (tab bar), ConnectView, PairingView
+│   ├── Root/               # ContentView (bottom TabView navigation), ConnectView, PairingView
 │   ├── Chat/               # ChatView, MessageBubble, ChatInputBar, ToolCallCard
 │   ├── Sessions/           # SessionsListView, SessionDetailView
 │   ├── Channels/           # ChannelsView, ChannelDetailView
