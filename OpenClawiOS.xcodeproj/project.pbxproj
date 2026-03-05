@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		08491CDA346BAB2FC92882F6 /* MessageBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 046E39023437686E9AB6874B /* MessageBubble.swift */; };
 		09A4EF9D4724C72154FD9BE7 /* GatewayProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABE88C6F4FAAE755593B9EA3 /* GatewayProtocol.swift */; };
+		0C39E4EB4D619D57AAE6BD3B /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B09E681DE8761A7EFD6B11C /* PaywallView.swift */; };
 		1C1CCA1B7F0A69B640341498 /* PairingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE6ED19683F76D7DC0801C8B /* PairingView.swift */; };
 		245F97AD4A17BCCAEC92229F /* CronEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 154C97971DF05F34C05962FE /* CronEditView.swift */; };
 		2618047D1F9612FABA0A0177 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2026ED9223423B3B3EDECD79 /* ChatView.swift */; };
@@ -31,6 +32,7 @@
 		986E5ACC56C3F8E691429CAC /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2582553750C6FB0697130650 /* ContentView.swift */; };
 		9CFC1B91F1EB07E7252EDBAF /* SessionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A014B6F0596C638DBAFAA72 /* SessionDetailView.swift */; };
 		AAF67D02188F96B5C706A603 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06DDB2FCD6ADD2C8A2345D4C /* SettingsViewModel.swift */; };
+		AC678186557C9961E08144C7 /* SubscriptionStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654245E8820AD2642F5B35FC /* SubscriptionStatusView.swift */; };
 		AE4B61B53693CCBE3589C511 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06825B244487B361AC231925 /* KeychainHelper.swift */; };
 		AE55000D235F068938FFF540 /* ChannelDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848FF1E202C9CB01452312C4 /* ChannelDetailView.swift */; };
 		B2C5D3AE8AE45758C822B8D9 /* OpenClawApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEC2815042D4FE8CBA42E46B /* OpenClawApp.swift */; };
@@ -41,12 +43,14 @@
 		CC4CB520EDCDD51A888986CF /* LogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C41F82EF02073DB0094F7AFA /* LogsView.swift */; };
 		CCDBCC8DE662A7E9A400C91B /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF3E5D0F3BF99AE142D33B74 /* ChatMessage.swift */; };
 		D09EDBDF7002D6B81088C08B /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AE7F081299E575CD985A745 /* ChatViewModel.swift */; };
+		D3E9C0329DEB905043E14134 /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192E2364BF3156B882D334A0 /* SubscriptionManager.swift */; };
 		DC54280DEBDB48A40322D7AE /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = E488CF4D8BF67012EB502B9E /* Skill.swift */; };
 		E06C2755C287F114302FAD60 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67266F0BD58197A1155D05E /* Extensions.swift */; };
 		EFA895C9A87F934F787E5C2E /* GatewayClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 933D103858C73502498A1015 /* GatewayClient.swift */; };
 		F59599ACA7DD5BF1AC7EDC38 /* DeviceIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = E64650890F25407F378DCD2D /* DeviceIdentity.swift */; };
 		F6F6A0D8C75256F5B7778D90 /* CronViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13C4532EE67B0CC6BB39ECC /* CronViewModel.swift */; };
 		F813938723562AB195695A73 /* SessionsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F07616C3202E203A30B183E5 /* SessionsListView.swift */; };
+		FF679169F98FA0C1E71F3452 /* Products.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 488B54BD13180F310DCB207A /* Products.storekit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -58,13 +62,17 @@
 		0E8E1A8E4283CED48E15E6C2 /* ChannelsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelsViewModel.swift; sourceTree = "<group>"; };
 		113C4DFE1D15773B08F69AC9 /* ChannelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelsView.swift; sourceTree = "<group>"; };
 		154C97971DF05F34C05962FE /* CronEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CronEditView.swift; sourceTree = "<group>"; };
+		192E2364BF3156B882D334A0 /* SubscriptionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionManager.swift; sourceTree = "<group>"; };
 		1C8144ADFB5A673F1A1155D9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2026ED9223423B3B3EDECD79 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
 		2582553750C6FB0697130650 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		2AABDE51836567522C0A25C0 /* NodesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodesView.swift; sourceTree = "<group>"; };
 		2AE7F081299E575CD985A745 /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
+		2B09E681DE8761A7EFD6B11C /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		3E23C97A904DC1A19269B918 /* CronJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CronJob.swift; sourceTree = "<group>"; };
+		488B54BD13180F310DCB207A /* Products.storekit */ = {isa = PBXFileReference; path = Products.storekit; sourceTree = "<group>"; };
 		54EECEFE5553CB0F2CF85870 /* OpenClaw.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OpenClaw.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		654245E8820AD2642F5B35FC /* SubscriptionStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionStatusView.swift; sourceTree = "<group>"; };
 		738DA2808C7405A9513D1387 /* ChatInputBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatInputBar.swift; sourceTree = "<group>"; };
 		795769A3080F80DDFFE1CD5B /* ConfigView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigView.swift; sourceTree = "<group>"; };
 		7E6492A6081337761C1369D4 /* ConfigEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigEditorView.swift; sourceTree = "<group>"; };
@@ -188,13 +196,32 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		692C6E850E4CAB5AC567D959 /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				192E2364BF3156B882D334A0 /* SubscriptionManager.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
+		88F3B170F5D223D508B118E2 /* Subscription */ = {
+			isa = PBXGroup;
+			children = (
+				2B09E681DE8761A7EFD6B11C /* PaywallView.swift */,
+				654245E8820AD2642F5B35FC /* SubscriptionStatusView.swift */,
+			);
+			path = Subscription;
+			sourceTree = "<group>";
+		};
 		896ED8DD1E4900E53D183CD9 /* OpenClaw */ = {
 			isa = PBXGroup;
 			children = (
 				1C8144ADFB5A673F1A1155D9 /* Assets.xcassets */,
 				053C2099EB82C8FD9672E0A8 /* Info.plist */,
+				488B54BD13180F310DCB207A /* Products.storekit */,
 				599F652F1399481DC3AA34F1 /* App */,
 				FDE3C1A5536D83F2B4A3B2D2 /* Gateway */,
+				692C6E850E4CAB5AC567D959 /* Managers */,
 				1DD87CF9325BFF8D32C4148A /* Models */,
 				EBB5D618E614D566F9D8E905 /* Utilities */,
 				E31E95BB5B78F1E8E40108E2 /* ViewModels */,
@@ -216,6 +243,7 @@
 				3BCD0983AC5222F6F4AFFE42 /* Sessions */,
 				028EE4014A882AAF25C86BB3 /* Settings */,
 				F2595BF11E88E4852CC6AE83 /* Skills */,
+				88F3B170F5D223D508B118E2 /* Subscription */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -348,6 +376,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4F8629B1CEBD8273249D21B0 /* Assets.xcassets in Resources */,
+				FF679169F98FA0C1E71F3452 /* Products.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -388,6 +417,7 @@
 				C414B14A6C412A4A7CD38466 /* NodesView.swift in Sources */,
 				B2C5D3AE8AE45758C822B8D9 /* OpenClawApp.swift in Sources */,
 				1C1CCA1B7F0A69B640341498 /* PairingView.swift in Sources */,
+				0C39E4EB4D619D57AAE6BD3B /* PaywallView.swift in Sources */,
 				5DE2E5957DB97A0B756FF7E3 /* Session.swift in Sources */,
 				9CFC1B91F1EB07E7252EDBAF /* SessionDetailView.swift in Sources */,
 				F813938723562AB195695A73 /* SessionsListView.swift in Sources */,
@@ -396,6 +426,8 @@
 				AAF67D02188F96B5C706A603 /* SettingsViewModel.swift in Sources */,
 				DC54280DEBDB48A40322D7AE /* Skill.swift in Sources */,
 				83E8705A52BA3A45DA9A3EFB /* SkillsView.swift in Sources */,
+				D3E9C0329DEB905043E14134 /* SubscriptionManager.swift in Sources */,
+				AC678186557C9961E08144C7 /* SubscriptionStatusView.swift in Sources */,
 				629046ABC82D2A0D1C596129 /* ToolCallCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -440,7 +472,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 4EGTVQJ688;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -463,7 +495,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bobreilly.openclaw;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openclaw.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -483,7 +515,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.bobreilly.openclaw;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openclaw.ios;
 				PRODUCT_NAME = OpenClaw;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
@@ -528,7 +560,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 4EGTVQJ688;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -544,7 +576,7 @@
 				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bobreilly.openclaw;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openclaw.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -564,7 +596,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.bobreilly.openclaw;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openclaw.ios;
 				PRODUCT_NAME = OpenClaw;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;

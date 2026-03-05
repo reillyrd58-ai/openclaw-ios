@@ -2,15 +2,48 @@ import SwiftUI
 
 struct ConfigEditorView: View {
     @Environment(AppViewModel.self) private var appViewModel
+    @Environment(SubscriptionManager.self) private var subscriptionManager
     @State private var config: String = ""
     @State private var isLoading = false
     @State private var error: String?
     @State private var successMessage: String?
     @State private var showApplyConfirmation = false
+    @State private var showPaywall = false
 
     private let gateway = GatewayClient.shared
 
     var body: some View {
+        Group {
+            if subscriptionManager.hasProAccess {
+                configEditorContent
+            } else {
+                proFeatureLockedView
+            }
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+        }
+    }
+
+    private var proFeatureLockedView: some View {
+        ContentUnavailableView {
+            Label("Pro Feature", systemImage: "crown.fill")
+        } description: {
+            Text("Gateway configuration editing is available with OpenClaw Pro.")
+        } actions: {
+            Button {
+                showPaywall = true
+            } label: {
+                Text("Upgrade to Pro")
+                    .fontWeight(.semibold)
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .navigationTitle("Configuration")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var configEditorContent: some View {
         VStack(spacing: 0) {
             // Editor
             ScrollView {

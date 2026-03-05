@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CronEditView: View {
     @Environment(AppViewModel.self) private var appViewModel
+    @Environment(SubscriptionManager.self) private var subscriptionManager
     @Environment(\.dismiss) private var dismiss
 
     let job: CronJob?
@@ -17,12 +18,49 @@ struct CronEditView: View {
     @State private var error: String?
     @State private var showDeleteConfirm: Bool = false
     @State private var showSchedulePicker: Bool = false
+    @State private var showPaywall: Bool = false
 
     private var cronViewModel: CronViewModel {
         appViewModel.cronViewModel
     }
 
     var body: some View {
+        Group {
+            if subscriptionManager.hasProAccess {
+                cronEditContent
+            } else {
+                proFeatureLockedView
+            }
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+        }
+    }
+
+    private var proFeatureLockedView: some View {
+        ContentUnavailableView {
+            Label("Pro Feature", systemImage: "crown.fill")
+        } description: {
+            Text("Cron job scheduling is available with OpenClaw Pro.")
+        } actions: {
+            Button {
+                showPaywall = true
+            } label: {
+                Text("Upgrade to Pro")
+                    .fontWeight(.semibold)
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .navigationTitle(isNew ? "New Cron Job" : "Edit Job")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") { dismiss() }
+            }
+        }
+    }
+
+    private var cronEditContent: some View {
         Form {
             // MARK: - Basic Info
             Section("Job Details") {

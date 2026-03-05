@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppViewModel.self) private var appViewModel
+    @Environment(SubscriptionManager.self) private var subscriptionManager
     @Environment(\.dismiss) private var dismiss
 
     @State private var gatewayURL: String = ""
@@ -22,6 +23,37 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            // MARK: - Subscription
+            Section {
+                NavigationLink {
+                    SubscriptionStatusView()
+                } label: {
+                    HStack(spacing: 12) {
+                        ZStack {
+                            Circle()
+                                .fill(subscriptionManager.hasProAccess ? Color.yellow.opacity(0.2) : Color.secondary.opacity(0.2))
+                                .frame(width: 36, height: 36)
+
+                            Image(systemName: subscriptionManager.hasProAccess ? "crown.fill" : "person.fill")
+                                .font(.body)
+                                .foregroundStyle(subscriptionManager.hasProAccess ? .yellow : .secondary)
+                        }
+
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(subscriptionManager.currentPlan.displayName)
+                                .font(.body)
+                                .fontWeight(.medium)
+
+                            Text(subscriptionManager.hasProAccess ? "All features unlocked" : "Tap to upgrade")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            } header: {
+                Text("Subscription")
+            }
+
             // MARK: - Connection
             Section {
                 VStack(alignment: .leading, spacing: 6) {

@@ -2,6 +2,9 @@ import SwiftUI
 
 struct SessionsListView: View {
     @Environment(AppViewModel.self) private var appViewModel
+    @Environment(SubscriptionManager.self) private var subscriptionManager
+
+    @State private var showPaywall: Bool = false
 
     private var sessionsViewModel: SessionsViewModel {
         appViewModel.sessionsViewModel
@@ -30,22 +33,7 @@ struct SessionsListView: View {
                 }
             } else {
                 ForEach(sessionsViewModel.sessions) { session in
-                    NavigationLink {
-                        SessionDetailView(sessionKey: session.key)
-                    } label: {
-                        SessionRow(session: session, isSelected: session.key == chatViewModel.selectedSessionKey)
-                    }
-                    .swipeActions(edge: .trailing) {
-                        Button {
-                            Task {
-                                await chatViewModel.selectSession(session.key)
-                                appViewModel.selectedTab = .chat
-                            }
-                        } label: {
-                            Label("Open", systemImage: "bubble.left")
-                        }
-                        .tint(.blue)
-                    }
+                    sessionRow(for: session)
                 }
             }
         }
@@ -62,6 +50,55 @@ struct SessionsListView: View {
                 } label: {
                     Image(systemName: "arrow.clockwise")
                 }
+            }
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+        }
+    }
+
+    @ViewBuilder
+    private func sessionRow(for session: Session) -> some View {
+        if subscriptionManager.hasProAccess {
+            NavigationLink {
+                SessionDetailView(sessionKey: session.key)
+            } label: {
+                SessionRow(session: session, isSelected: session.key == chatViewModel.selectedSessionKey)
+            }
+            .swipeActions(edge: .trailing) {
+                Button {
+                    Task {
+                        await chatViewModel.selectSession(session.key)
+                        appViewModel.selectedTab = .chat
+                    }
+                } label: {
+                    Label("Open", systemImage: "bubble.left")
+                }
+                .tint(.blue)
+            }
+        } else {
+            Button {
+                showPaywall = true
+            } label: {
+                HStack {
+                    SessionRow(session: session, isSelected: session.key == chatViewModel.selectedSessionKey)
+                    Spacer()
+                    Image(systemName: "crown.fill")
+                        .font(.caption)
+                        .foregroundStyle(.yellow)
+                }
+            }
+            .buttonStyle(.plain)
+            .swipeActions(edge: .trailing) {
+                Button {
+                    Task {
+                        await chatViewModel.selectSession(session.key)
+                        appViewModel.selectedTab = .chat
+                    }
+                } label: {
+                    Label("Open", systemImage: "bubble.left")
+                }
+                .tint(.blue)
             }
         }
     }
